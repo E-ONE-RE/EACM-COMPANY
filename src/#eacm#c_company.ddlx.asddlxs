@@ -1,0 +1,92 @@
+ @Metadata.layer: #CUSTOMER
+  @UI.headerInfo: {
+    typeName: 'Company',
+    typeNamePlural: 'Companies',
+    title: { type: #STANDARD, value: 'Name' },
+    description: { type: #STANDARD, value: 'CompanyID' }
+  }
+  annotate entity /EACM/C_COMPANY with
+  {
+    @UI.facet: [
+      { id: 'GeneralInfo', label: 'General Information', type: #COLLECTION, position: 10 },
+      { id: 'BasicData', label: 'Basic Data', type: #FIELDGROUP_REFERENCE,
+        targetQualifier: 'BasicData', parentId: 'GeneralInfo', position: 10 },
+      { id: 'CompanyCodes', label: 'Company Codes', type: #FIELDGROUP_REFERENCE,
+        targetQualifier: 'CompanyCodes', parentId: 'GeneralInfo', position: 20 },
+      { id: 'Address', label: 'Address', type: #COLLECTION, position: 20 },
+      { id: 'AddressData', label: 'Address Details', type: #FIELDGROUP_REFERENCE,
+        targetQualifier: 'AddressData', parentId: 'Address', position: 10 },
+      { id: 'AdminData', label: 'Administrative Data', type: #COLLECTION, position: 30 },
+      { id: 'AdminFields', label: 'Change Information', type: #FIELDGROUP_REFERENCE,
+        targetQualifier: 'AdminFields', parentId: 'AdminData', position: 10 }
+    ]
+
+    @UI: { lineItem: [{ position: 10, importance: #HIGH }],
+           selectionField: [{ position: 10 }],
+           fieldGroup: [{ qualifier: 'BasicData', position: 10 }] }
+    CompanyID;
+
+    @UI: { lineItem: [{ position: 20, importance: #HIGH }],
+           selectionField: [{ position: 20 }],
+           fieldGroup: [{ qualifier: 'CompanyCodes', position: 10 }] }
+    SapCompanyCode;
+
+    @UI: { lineItem: [{ position: 30, importance: #HIGH }],
+           selectionField: [{ position: 30 }],
+           fieldGroup: [{ qualifier: 'BasicData', position: 20 }] }
+    Name;
+
+    @UI.fieldGroup: [{ qualifier: 'BasicData', position: 30 }]
+    Name2;
+
+    @UI.fieldGroup: [{ qualifier: 'BasicData', position: 40 }]
+    VatNumber;
+
+    @UI.fieldGroup: [{ qualifier: 'BasicData', position: 50 }]
+    TaxNumber;
+
+    @UI: { lineItem: [{ position: 40, importance: #HIGH }],
+           selectionField: [{ position: 40 }],
+           fieldGroup: [{ qualifier: 'AddressData', position: 10 }] }
+    Country;
+
+    @UI: { lineItem: [{ position: 50, importance: #MEDIUM }],
+           fieldGroup: [{ qualifier: 'AddressData', position: 20 }] }
+    City;
+
+    @UI.fieldGroup: [{ qualifier: 'AddressData', position: 30 }]
+    Street;
+
+    @UI.fieldGroup: [{ qualifier: 'AddressData', position: 40 }]
+    PostalCode;
+
+    @UI.fieldGroup: [{ qualifier: 'CompanyCodes', position: 20 }]
+    SalesOrg;
+
+    @UI: { lineItem: [{ position: 60, importance: #MEDIUM }],
+           fieldGroup: [{ qualifier: 'CompanyCodes', position: 30 }] }
+    Currency;
+
+    @UI: { lineItem: [{ position: 70, importance: #HIGH, criticality: 'StatusCriticality' }],
+           selectionField: [{ position: 50 }],
+           fieldGroup: [{ qualifier: 'BasicData', position: 60 }] }
+    Status;
+
+    @UI.hidden: true
+    StatusCriticality;
+
+    @UI.fieldGroup: [{ qualifier: 'AdminFields', position: 10 }]
+    CreatedBy;
+
+    @UI.fieldGroup: [{ qualifier: 'AdminFields', position: 20 }]
+    CreatedAt;
+
+    @UI.fieldGroup: [{ qualifier: 'AdminFields', position: 30 }]
+    ChangedBy;
+
+    @UI.fieldGroup: [{ qualifier: 'AdminFields', position: 40 }]
+    ChangedAt;
+
+    @UI.hidden: true
+    LocalLastChangedAt;
+  }

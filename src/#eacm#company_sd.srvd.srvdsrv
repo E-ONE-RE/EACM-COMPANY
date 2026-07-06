@@ -1,0 +1,5 @@
+@EndUserText.label: 'eACM - Company Service'
+define service /EACM/COMPANY_SD {
+  expose /EACM/C_COMPANY as Company;
+  expose /EACM/I_COMPANY_STATUS_VH as CompanyStatusVH;
+}

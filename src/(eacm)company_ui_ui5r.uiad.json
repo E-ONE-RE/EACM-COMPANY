@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "eACM - Create, edit and manage company master data",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Manage Companies"
+  },
+  "ui5AppDetails": {
+    "appId": "eacm.company.manage"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_7F0F73C549EF8D0D4E3525117A41D089D47B5E82_TM",
+    "semanticObject": "EACMCompany",
+    "action": "manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_7F0F73C549EF8D0D4E3525117A41D089D47B5E82_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Manage Companies",
+        "icon": "sap-icon://building"
+      }
+    }
+  ]
+}

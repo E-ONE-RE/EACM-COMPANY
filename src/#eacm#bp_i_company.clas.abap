@@ -1,0 +1,13 @@
+CLASS /eacm/bp_i_company DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF /EACM/I_COMPANY.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS /EACM/BP_I_COMPANY IMPLEMENTATION.
+ENDCLASS.

@@ -1,0 +1,75 @@
+managed implementation in class /EACM/BP_I_COMPANY unique;
+strict ( 2 );
+with draft;
+
+define behavior for /EACM/I_COMPANY alias Company
+persistent table /eacm/company
+draft table /eacm/company_d
+etag master LocalLastChangedAt
+lock master total etag ChangedAt
+authorization master ( global )
+{
+  field ( readonly )
+    CompanyID,
+    CreatedBy,
+    CreatedAt,
+    ChangedBy,
+    ChangedAt,
+    LocalLastChangedAt,
+    StatusCriticality;
+
+  field ( mandatory )
+    SapCompanyCode,
+    Name,
+    Country,
+    Status;
+
+  mapping for /eacm/company
+  {
+    CompanyID          = company_id;
+    SapCompanyCode     = sap_bukrs;
+    Name               = name;
+    Name2              = name2;
+    VatNumber          = vat_number;
+    TaxNumber          = tax_number;
+    Country            = country;
+    City               = city;
+    Street             = street;
+    PostalCode         = postal_code;
+    SalesOrg           = sales_org;
+    Currency           = currency;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    ChangedBy          = changed_by;
+    ChangedAt          = changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+
+  create;
+  update;
+  delete;
+
+  determination SetCompanyID on save { create; }
+
+  validation ValidateSapCompanyCode on save { create; update;
+    field SapCompanyCode; }
+  validation ValidateName on save { create; update;
+    field Name; }
+  validation ValidateStatus on save { create; update;
+    field Status; }
+  validation ValidateCountry on save { create; update;
+    field Country; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation ValidateSapCompanyCode;
+    validation ValidateName;
+    validation ValidateStatus;
+    validation ValidateCountry;
+  }
+}

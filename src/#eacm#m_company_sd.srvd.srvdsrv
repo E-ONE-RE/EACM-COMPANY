@@ -1,0 +1,4 @@
+@EndUserText.label: 'Maint. C_COMPANY'
+define service /EACM/M_COMPANY_SD {
+  expose /EACM/C_COMPANY as COMPANY;
+}
